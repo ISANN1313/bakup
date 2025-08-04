@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SANNSTOREID</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+<body>
+
+   <canvas id="interactive-bg"></canvas>
+  
+  <div id="preloader">
+  <img src="https://i.ibb.co/cS6MqBDc/letter-s-logo-icon-design-template-elements-9999-65444.jpg" alt="Loading..." />
+</div>
+
+  <canvas id="starfield"></canvas>
+
+  
+
+  <!-- KONTEN UTAMA -->
+  <div class="container" data-aos="fade-up">
+    <img class="profile-img" src="https://i.ibb.co/cS6MqBDc/letter-s-logo-icon-design-template-elements-9999-65444.jpg" alt="Foto Profil SANNSTOREID" />
+    <h1>SANNSTOREID</h1>
+    <p class="tagline"><span class="typing" id="typingText"></span></p>
+
+    <div class="social-icons">
+      <a href="https://instagram.com/thereall.sann" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/6282120370582" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fas fa-gamepad"></i></a>
+    </div>
+
+    <div class="links" id="linkContainer">
+      <a href="https://wa.me/6282120370582" class="button">📞 WA JOKI RANK MLBB</a>
+      <a href="https://itsugamarket.com" class="button">💎 TEMPAT TOP UP DIAMOND ALL GAME</a>
+      <a href="https://instagram.com/malky.joki_" class="button">INSTAGRAM JOKI</a>
+      <a href="https://wa.me/6285176852597" class="button">JUAL AKUN DI SINI - FREE FIRE</a>
+      <a href="https://wa.me/6282120370582" class="button">JUAL AKUN DI SINI - MOBILE LEGEND</a>
+      <a href="https://wa.me/6285176852597" class="button">JUAL AKUN DI SINI - VALORANT</a>
+      <a href="https://itsugamarket.com" class="button">DM VIA LOGIN (STOK TERBATAS)</a>
+  <a href="https://wa.me/6285176852597" class="button admin"><img src="https://i.ibb.co/nqVmGxmk/df6613083ce078547ecf92e3fcbaabca.jpg" alt="Admin 1">
+    LIVE CHAT ADMIN 1 ( RADITYA )
+  </a>
+  <a href="https://wa.me/6282120370582" class="button admin">
+    <img src="https://i.ibb.co/WNpNRXLB/acc472093c79a6290b7efd085749647a.jpg" alt="Admin 2">
+    LIVE CHAT ADMIN 2 ( HASBI )
+  </a>
+      <a href="https://instagram.com/thereall.sann" class="button"> INSTAGRAM ADMIN 1</a>
+      <a href="https://instagram.com/fdhlrdtya" class="button"> INSTAGRAM ADMIN 2</a>
+    </div>
+
+    <p class="typewriter-text"></p>
+    
+<section class="order-form">
+  <h2>Formulir Order Joki Rank Mobile Lejend Via WhatsApp</h2>
+  <form id="waForm">
+    <input type="text" id="nama" placeholder="Nama Lengkap" required>
+
+    <input type="text" id="nomorUser" placeholder="Nomor WhatsApp Anda (08xxxx)" required>
+
+    <label for="rankAwal"></label>
+    <select id="rankAwal" required>
+      <option value="">-- Pilih Rank Awal --</option>
+      <option value="Epic">Epic</option>
+      <option value="Legend">Legend</option>
+      <option value="Mythic">Mythic</option>
+      <option value="Immortal">Immortal</option>
+    </select>
+
+    <label for="rankTujuan"></label>
+    <select id="rankTujuan" required>
+      <option value="">-- Pilih Rank Tujuan --</option>
+      <option value="Legend">Legend</option>
+      <option value="Mythic">Mythic</option>
+      <option value="Glory">Glory</option>
+      <option value="Immortal">Immortal</option>
+    </select>
+
+    <textarea id="catatan" placeholder="Catatan untuk penjoki (opsional)"></textarea>
+
+    <button type="submit">Kirim via WhatsApp</button>
+  </form>
+</section>
+
+<!-- HTML STRUCTURE -->
+<div class="form-box">
+  <h2 class="form-title">Top Up Gamau Ribet? Langsung Disini bro🚀</h2>
+  
+  <!-- Promo Toggle -->
+  <label style="color: #fff; display: block; margin-bottom: 8px;">
+    <input type="checkbox" id="promoToggle" style="margin-right: 5px;" /> Topup Mobile Legend Promo
+  </label>
+
+  <form id="topupForm">
+    <input type="text" id="namaLengkap" placeholder="Nama Lengkap" required>
+
+    <!-- PILIH GAME -->
+    <select id="gameSelect" required>
+      <option value="">-- Pilih Game --</option>
+      <option value="ml">Mobile Legends</option>
+      <option value="ff">Free Fire</option>
+      <option value="pubg">PUBG Mobile</option>
+    </select>
+
+    <!-- DINAMIS BERDASARKAN GAME -->
+    <div id="gameFields"></div>
+
+    <!-- Fitur Promo -->
+    <div id="promoFields" style="display:none">
+      <input type="text" id="promoID" placeholder="ID Mobile Legends" required>
+      <input type="text" id="promoServer" placeholder="Server ID (XXXX)" required>
+      <select id="promoDiamond" required>
+        <option value="72473">222 (200+22) - Rp 72.473</option>
+        <option value="68545">222 (200+22) - Rp 68.545</option>
+        <option value="71472">240 (217+23) - Rp 71.472</option>
+        <option value="74846">277 (250+27) - Rp 74.846</option>
+        <option value="84948">284 (257+27) - Rp 84.948</option>
+      </select>
+      <input type="text" id="promoCode" placeholder="Kode Promo (Opsional)">
+    </div>
+
+    <!-- METODE PEMBAYARAN -->
+    <select id="paymentMethod" required>
+      <option value="">-- Pilih Metode Pembayaran --</option>
+      <option value="bank">Transfer Bank (SeaBank)</option>
+      <option value="dana">DANA</option>
+      <option value="gopay">GoPay</option>
+      <option value="ovo">OVO</option>
+    </select>
+
+    <!-- DETAIL OTOMATIS PEMBAYARAN -->
+    <div id="paymentDetail"></div>
+
+    <!-- CATATAN -->
+    <textarea id="catatan" placeholder="Catatan untuk Admin (Opsional)"></textarea>
+
+    <!-- SUBMIT -->
+    <button type="submit" class="glow-button">Kirim</button>
+  </form>
+</div>
+
+<script>
+  const gameSelect = document.getElementById("gameSelect");
+  const gameFields = document.getElementById("gameFields");
+  const promoToggle = document.getElementById("promoToggle");
+  const promoFields = document.getElementById("promoFields");
+  const paymentSelect = document.getElementById("paymentMethod");
+  const paymentDetail = document.getElementById("paymentDetail");
+  const form = document.getElementById("topupForm");
+
+  const rekeningData = {
+    bank: { bank: "Sea Bank", nama: "Ikhsan Aditiya Pangstu", nomor: "901135613892" },
+    dana: { bank: "DANA", nama: "Abdurohim Yusup", nomor: "08888584013" },
+    gopay: { bank: "GoPay", nama: "Abdurohim Yusup", nomor: "085280470915" },
+    ovo: { bank: "OVO", nama: "Abdurohim Yusup", nomor: "0859102786267" }
+  };
+
+  function formatRupiah(number) {
+    return "Rp " + parseInt(number).toLocaleString("id-ID");
+  }
+
+  gameSelect.addEventListener("change", function () {
+    const selectedGame = this.value;
+    let fields = "";
+    if (selectedGame === "ml") {
+      fields = `
+        <input type="text" id="gameID" placeholder="ID Mobile Legends" required>
+        <input type="text" id="serverID" placeholder="Server ID (XXXX)" required>
+        <select id="priceSelect" required>
+          <option value="">-- Pilih Diamond ML --</option>
+          <option value="25000">86 Diamond - Rp 25.000</option>
+          <option value="49000">172 Diamond - Rp 49.000</option>
+          <option value="73000">257 Diamond - Rp 73.000</option>
+          <option value="199000">706 Diamond - Rp 199.000</option>
+          <option value="389000">1412 Diamond - Rp 389.000</option>
+        </select>`;
+    } else if (selectedGame === "ff") {
+      fields = `
+        <input type="text" id="gameID" placeholder="ID Free Fire" required>
+        <select id="priceSelect" required>
+          <option value="">-- Pilih Diamond FF --</option>
+          <option value="10000">70 Diamond - Rp 10.000</option>
+          <option value="19000">140 Diamond - Rp 19.000</option>
+          <option value="45000">355 Diamond - Rp 45.000</option>
+        </select>`;
+    } else if (selectedGame === "pubg") {
+      fields = `
+        <input type="text" id="gameID" placeholder="ID PUBG Mobile" required>
+        <select id="priceSelect" required>
+          <option value="">-- Pilih UC PUBG --</option>
+          <option value="12000">60 UC - Rp 12.000</option>
+          <option value="65000">325 UC - Rp 65.000</option>
+          <option value="125000">660 UC - Rp 125.000</option>
+        </select>`;
+    }
+    gameFields.innerHTML = fields;
+    updatePaymentDetail();
+  });
+
+  promoToggle.addEventListener("change", function () {
+    if (this.checked) {
+      gameSelect.style.display = "none";
+      gameFields.style.display = "none";
+      promoFields.style.display = "block";
+    } else {
+      gameSelect.style.display = "block";
+      gameFields.style.display = "block";
+      promoFields.style.display = "none";
+    }
+    updatePaymentDetail();
+  });
+
+  document.addEventListener("change", updatePaymentDetail);
+
+  function updatePaymentDetail() {
+    const metode = paymentSelect.value;
+    let harga = null;
+
+    if (promoToggle.checked) {
+      const promoPrice = document.getElementById("promoDiamond");
+      harga = promoPrice ? parseInt(promoPrice.value) : 0;
+      const kode = document.getElementById("promoCode").value.trim();
+      if (kode === "SANNxRAPS10") harga *= 0.9;
+    } else {
+      const priceSelect = document.getElementById("priceSelect");
+      harga = priceSelect ? parseInt(priceSelect.value) : 0;
+    }
+
+    if (metode && harga) {
+      const data = rekeningData[metode];
+      const biaya = 0;
+      const total = harga + biaya;
+      paymentDetail.innerHTML = `
+        <div class="card-detail led-glow">
+          <h3>${data.bank}</h3>
+          <p><strong>Nama Rekening:</strong> ${data.nama}</p>
+          <p><strong>Nomor Rekening:</strong> ${data.nomor}</p>
+          <p><strong>Jumlah:</strong> ${formatRupiah(harga)}</p>
+          <p><strong>Biaya Layanan:</strong> ${formatRupiah(biaya)}</p>
+          <p><strong>Total yang harus dibayarkan:</strong> <span style="color: #0cb25a">${formatRupiah(total)}</span></p>
+        </div>
+        <p class="note">Jika anda sudah melakukan pembayaran, mohon kirim bukti pembayaran dan tunggu beberapa saat, orderan akan bertambah secara otomatis. Terima kasih dan selamat bermain! 🎮</p>`;
+    } else {
+      paymentDetail.innerHTML = "";
+    }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const nama = document.getElementById("namaLengkap").value;
+    const metode = paymentSelect.options[paymentSelect.selectedIndex].text;
+    const catatan = document.getElementById("catatan").value || "-";
+
+    let pesan = `Halo kak! Saya ingin melakukan top up dengan detail berikut:%0A%0ANama: ${nama}`;
+
+    if (promoToggle.checked) {
+      const id = document.getElementById("promoID").value;
+      const server = document.getElementById("promoServer").value;
+      const diamond = document.getElementById("promoDiamond").options[document.getElementById("promoDiamond").selectedIndex].text;
+      const bayar = document.getElementById("promoDiamond").value;
+      const kode = document.getElementById("promoCode").value.trim();
+      let total = kode === "SANNxRAPS10" ? parseInt(bayar) * 0.9 : parseInt(bayar);
+      pesan += `%0AGame: ML Promo%0AID: ${id} Server: ${server}%0ADiamond: ${diamond}%0AKode Promo: ${kode || "-"}%0AMetode Pembayaran: ${metode}%0ATotal Bayar: Rp ${Math.round(total).toLocaleString("id-ID")}`;
+    } else {
+      const game = gameSelect.options[gameSelect.selectedIndex].text;
+      const id = document.getElementById("gameID")?.value || "";
+      const server = document.getElementById("serverID")?.value || "";
+      const diamond = document.getElementById("priceSelect")?.options[document.getElementById("priceSelect")?.selectedIndex]?.text || "";
+      const bayar = document.getElementById("priceSelect")?.value || "0";
+      pesan += `%0AGame: ${game}%0AID: ${id} ${server ? "Server: " + server : ""}%0ADiamond/UC: ${diamond}%0AMetode Pembayaran: ${metode}%0ATotal Bayar: Rp ${parseInt(bayar).toLocaleString("id-ID")}`;
+    }
+
+    pesan += `%0ACatatan: ${catatan}`;
+    window.open(`https://wa.me/6282120370582?text=${pesan}`, "_blank");
+  });
+</script>
+
+  </form>
+</div><script>
+  const gameSelect = document.getElementById("gameSelect");
+  const gameFields = document.getElementById("gameFields");
+  const paymentSelect = document.getElementById("paymentMethod");
+  const paymentDetail = document.getElementById("paymentDetail");
+  const form = document.getElementById("topupForm");
+
+  const rekeningData = {
+    bank: {
+      bank: "Sea Bank",
+      nama: "Ikhsan Aditiya Pangstu",
+      nomor: "901135613892"
+    },
+    dana: {
+      bank: "DANA",
+      nama: "Abdurohim Yusup",
+      nomor: "08888584013"
+    },
+    gopay: {
+      bank: "GoPay",
+      nama: "Abdurohim Yusup",
+      nomor: "085280470915"
+    },
+    ovo: {
+      bank: "OVO",
+      nama: "Abdurohim Yusup",
+      nomor: "0859102786267"
+    }
+  };
+
+  function formatRupiah(number) {
+    return "Rp " + parseInt(number).toLocaleString("id-ID");
+  }
+
+  gameSelect.addEventListener("change", function () {
+    const selectedGame = this.value;
+    let fields = "";
+
+    if (selectedGame === "ml") {
+      fields = `
+        <input type="text" id="gameID" placeholder="ID Mobile Legends" required>
+        <input type="text" id="serverID" placeholder="Server ID (XXXX)" required>
+        <select id="priceSelect" required>
+          <option value="">-- Pilih Diamond ML --</option>
+          <option value="25000">86 Diamond - Rp 25.000</option>
+          <option value="49000">172 Diamond - Rp 49.000</option>
+          <option value="73000">257 Diamond - Rp 73.000</option>
+          <option value="199000">706 Diamond - Rp 199.000</option>
+          <option value="389000">1412 Diamond - Rp 389.000</option>
+        </select>
+      `;
+    } else if (selectedGame === "ff") {
+      fields = `
+        <input type="text" id="gameID" placeholder="ID Free Fire" required>
+        <select id="priceSelect" required>
+          <option value="">-- Pilih Diamond FF --</option>
+          <option value="10000">70 Diamond - Rp 10.000</option>
+          <option value="19000">140 Diamond - Rp 19.000</option>
+          <option value="45000">355 Diamond - Rp 45.000</option>
+        </select>
+      `;
+    } else if (selectedGame === "pubg") {
+      fields = `
+        <input type="text" id="gameID" placeholder="ID PUBG Mobile" required>
+        <select id="priceSelect" required>
+          <option value="">-- Pilih UC PUBG --</option>
+          <option value="12000">60 UC - Rp 12.000</option>
+          <option value="65000">325 UC - Rp 65.000</option>
+          <option value="125000">660 UC - Rp 125.000</option>
+        </select>
+      `;
+    }
+
+    gameFields.innerHTML = fields;
+    updatePaymentDetail();
+  });
+
+  document.addEventListener("change", updatePaymentDetail);
+
+  function updatePaymentDetail() {
+    const metode = paymentSelect.value;
+    const priceSelect = document.getElementById("priceSelect");
+    const harga = priceSelect ? parseInt(priceSelect.value) : null;
+
+    if (metode && harga) {
+      const data = rekeningData[metode];
+      const biaya = 0;
+      const total = harga + biaya;
+
+      paymentDetail.innerHTML = `
+        <div class="card-detail led-glow">
+          <h3>${data.bank}</h3>
+          <p><strong>Nama Rekening:</strong> ${data.nama}</p>
+          <p><strong>Nomor Rekening:</strong> ${data.nomor}</p>
+          <p><strong>Jumlah:</strong> ${formatRupiah(harga)}</p>
+          <p><strong>Biaya Layanan:</strong> ${formatRupiah(biaya)}</p>
+          <p><strong>Total yang harus dibayarkan:</strong> <span style="color: #0cb25a">${formatRupiah(total)}</span></p>
+        </div>
+        <p class="note">Jika anda sudah melakukan pembayaran, mohon kirim bukti pembayaran dan tunggu beberapa saat, orderan akan bertambah secara otomatis. Terima kasih dan selamat bermain! 🎮</p>
+      `;
+    } else {
+      paymentDetail.innerHTML = "";
+    }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const nama = document.getElementById("namaLengkap").value;
+    const game = gameSelect.options[gameSelect.selectedIndex].text;
+    const idGame = document.getElementById("gameID")?.value || "";
+    const server = document.getElementById("serverID")?.value || "";
+    const diamond = document.getElementById("priceSelect")?.options[document.getElementById("priceSelect")?.selectedIndex]?.text || "";
+    const bayar = document.getElementById("priceSelect")?.value || "";
+    const metode = paymentSelect.options[paymentSelect.selectedIndex].text;
+    const catatan = document.getElementById("catatan").value || "-";
+
+    const pesan = `Halo kak! Saya ingin melakukan top up dengan detail berikut:%0A%0ANama: ${nama}%0AGame: ${game}%0AID: ${idGame} ${server ? "Server: " + server : ""}%0ADiamond/UC: ${diamond}%0AMetode Pembayaran: ${metode}%0ATotal Bayar: Rp ${parseInt(bayar).toLocaleString("id-ID")}%0ACatatan: ${catatan}`;
+
+    window.open(`https://wa.me/6282120370582?text=${pesan}`, "_blank");
+  });
+</script>
+
+<script>
+  document.getElementById("waForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("nama").value;
+    const rankAwal = document.getElementById("rankAwal").value;
+    const rankTujuan = document.getElementById("rankTujuan").value;
+    const catatan = document.getElementById("catatan").value;
+
+    const pesan = `Halo, saya ingin order joki rank Mobile Legends:\n` +
+              `Nama: ${nama}\n` +
+              `Rank Awal: ${rankAwal}\n` +
+              `Rank Tujuan: ${rankTujuan}\n` +
+              `Catatan: ${catatan || '-'}`;
+
+    const nomorWA = "6282120370582";
+    const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+
+    window.open(urlWA, "_blank");
+  });
+</script>
+    
+     <section class="invoice-section" id="invoiceSection">
+  <h2>Transaksi Terakhir</h2>
+  <p>Berikut ini Terakhir data pesanan masuk terbaru SANNSTOREID.</p>
+
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Nomor Invoice</th>
+        <th>No. Handphone</th>
+        <th>Harga</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="invoiceBody">
+      <!-- 15 invoice pertama -->
+  <tr>
+  <td>03-08-2025 02:49:00</td>
+  <td>SSxxxxxxxxxxxx384</td>
+  <td>*********681</td>
+  <td>IDR 312,700</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:48:51</td>
+  <td>SSxxxxxxxxxxxx209</td>
+  <td>*********942</td>
+  <td>IDR 264,400</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:48:38</td>
+  <td>SSxxxxxxxxxxxx717</td>
+  <td>*********538</td>
+  <td>IDR 197,000</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:48:21</td>
+  <td>SSxxxxxxxxxxxx502</td>
+  <td>*********342</td>
+  <td>IDR 485,200</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:48:05</td>
+  <td>SSxxxxxxxxxxxx884</td>
+  <td>*********127</td>
+  <td>IDR 249,000</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:47:58</td>
+  <td>SSxxxxxxxxxxxx660</td>
+  <td>*********603</td>
+  <td>IDR 151,300</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:47:40</td>
+  <td>SSxxxxxxxxxxxx950</td>
+  <td>*********331</td>
+  <td>IDR 321,700</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:47:19</td>
+  <td>SSxxxxxxxxxxxx131</td>
+  <td>*********709</td>
+  <td>IDR 417,200</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:47:01</td>
+  <td>SSxxxxxxxxxxxx338</td>
+  <td>*********824</td>
+  <td>IDR 134,600</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:46:55</td>
+  <td>SSxxxxxxxxxxxx707</td>
+  <td>*********210</td>
+  <td>IDR 275,000</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:46:41</td>
+  <td>SSxxxxxxxxxxxx199</td>
+  <td>*********982</td>
+  <td>IDR 390,900</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:46:30</td>
+  <td>SSxxxxxxxxxxxx573</td>
+  <td>*********675</td>
+  <td>IDR 156,200</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:46:17</td>
+  <td>SSxxxxxxxxxxxx820</td>
+  <td>*********448</td>
+  <td>IDR 423,300</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:45:59</td>
+  <td>SSxxxxxxxxxxxx694</td>
+  <td>*********107</td>
+  <td>IDR 226,000</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:45:44</td>
+  <td>SSxxxxxxxxxxxx040</td>
+  <td>*********536</td>
+  <td>IDR 478,000</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:45:30</td>
+  <td>SSxxxxxxxxxxxx281</td>
+  <td>*********263</td>
+  <td>IDR 210,000</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:45:15</td>
+  <td>SSxxxxxxxxxxxx630</td>
+  <td>*********827</td>
+  <td>IDR 191,100</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:44:59</td>
+  <td>SSxxxxxxxxxxxx385</td>
+  <td>*********314</td>
+  <td>IDR 445,600</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:44:40</td>
+  <td>SSxxxxxxxxxxxx939</td>
+  <td>*********752</td>
+  <td>IDR 362,400</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+<tr>
+  <td>03-08-2025 02:44:28</td>
+  <td>SSxxxxxxxxxxxx716</td>
+  <td>*********158</td>
+  <td>IDR 149,000</td>
+  <td><span class="status success">SUCCESS</span></td>
+</tr>
+  </table>
+
+  <section class="order-checker" style="margin: 40px auto; text-align: center;">
+  <h2>Cek Status Order Kamu</h2>
+  <input type="text" id="orderSearch" placeholder="Masukkan Nomor Invoice / No HP" style="padding: 10px; width: 300px; border-radius: 8px;" />
+  <button onclick="checkOrder()" style="padding: 10px 20px; margin-left: 10px; border-radius: 8px; background-color: #00b894; color: white;">Cari</button>
+  <div id="orderResult" style="margin-top: 20px; color: white;"></div>
+</section>
+
+<script>
+function toggleStock(id) {
+  const content = document.getElementById(id);
+  content.style.display = content.style.display === "block" ? "none" : "block";
+}
+
+function beli(button, game, detail, harga) {
+  const metode = button.previousElementSibling.value;
+
+  if (!metode) {
+    alert("Pilih metode pembayaran dulu ya!");
+    return;
+  }
+
+  let rekening = "";
+  if (metode === "Dana") rekening = "08888584013 (Abdurohim Yusup)";
+  if (metode === "OVO") rekening = "0859102786267 (Abdurohim Yusup)";
+  if (metode === "GoPay") rekening = "085280470915 (Abdurohim Yusup)";
+  if (metode === "SeaBank") rekening = "SeaBank 901135613892 (Ikhsan Aditiya Pangstu)";
+
+  const pesan = `Halo Admin, saya mau beli akun ${game}:\n\n${detail}\nHarga: Rp ${harga.toLocaleString('id-ID')}\nPembayaran via: ${metode}\n\nRekening: ${rekening}\n\nSudah siap bayar.`;
+  const url = `https://wa.me/6281234567890?text=${encodeURIComponent(pesan)}`;
+
+  window.open(url, '_blank');
+}
+</script>
+
+    <section class="leaderboard-section">
+  <h4 class="leaderboard-title">SANNSTOREID HALL OF FAME 💎</h4>
+  <h2 class="leaderboard-heading">Top 5 Sultan Pembelian Terbesar</h2>
+  <p class="leaderboard-subtext">
+    Peringkat pelanggan dengan pembelian tertinggi. Update otomatis setiap hari — siapa yang jadi sultan hari ini?
+  </p>
+
+<!-- Harian -->
+<div class="leaderboard-card">
+  <div class="leaderboard-tab">🔥 Pemborong Harian</div>
+  <ul class="leaderboard-list">
+    <li>1. Farhan Ramadhan 🥇 <span>Rp 792.300</span></li>
+    <li>2. Citra Melani 🥈 <span>Rp 738.850</span></li>
+    <li>3. Dimas Arya 🥉 <span>Rp 689.400</span></li>
+    <li>4. Nabila Syahputri <span>Rp 648.250</span></li>
+    <li>5. Fauzan Rizki <span>Rp 610.175</span></li>
+  </ul>
+</div>
+
+<!-- Harian -->
+<div class="leaderboard-card">
+  <div class="leaderboard-tab">🔥 Pemborong Harian</div>
+  <ul class="leaderboard-list">
+    <li>1. Farhan Ramadhan 🥇 <span>Rp 792.300</span></li>
+    <li>2. Citra Melani 🥈 <span>Rp 738.850</span></li>
+    <li>3. Dimas Arya 🥉 <span>Rp 689.400</span></li>
+    <li>4. Nabila Syahputri <span>Rp 648.250</span></li>
+    <li>5. Fauzan Rizki <span>Rp 610.175</span></li>
+  </ul>
+</div>
+
+<!-- Harian -->
+<div class="leaderboard-card">
+  <div class="leaderboard-tab">🔥 Pemborong Harian</div>
+  <ul class="leaderboard-list">
+    <li>1. Farhan Ramadhan 🥇 <span>Rp 792.300</span></li>
+    <li>2. Citra Melani 🥈 <span>Rp 738.850</span></li>
+    <li>3. Dimas Arya 🥉 <span>Rp 689.400</span></li>
+    <li>4. Nabila Syahputri <span>Rp 648.250</span></li>
+    <li>5. Fauzan Rizki <span>Rp 610.175</span></li>
+  </ul>
+</div>
+</section>
+<link rel="stylesheet" href="posisiperingkat.css" />
+
+
+
+
+
+
+<!-- 🎁 GIVEAWAY MLBB -->
+<link rel="stylesheet" href="giveaway.css">
+<section class="giveaway-mlbb">
+  <h2 class="giveaway-title">🎁 Giveaway Akun MLBB</h2>
+  <div class="giveaway-container">
+
+    <!-- Akun 1 -->
+    <div class="giveaway-card" id="akun1">
+      <img src="https://i.ibb.co/4Jp5hYx/akun-mlbb.jpg" alt="Akun MLBB 1">
+      <h3>Akun MLBB Sultan #1</h3>
+      <p>Epic+ | Skin Collector | 75 Hero</p>
+      <button class="btn-giveaway" onclick="bukaForm(1)">Ikuti Giveaway</button>
+    </div>
+
+    <!-- Akun 2 -->
+    <div class="giveaway-card" id="akun2">
+      <img src="https://i.ibb.co/h9grndP/mlbb2.jpg" alt="Akun MLBB 2">
+      <h3>Akun MLBB Sultan #2</h3>
+      <p>Mythic | Skin KOF | 60 Hero</p>
+      <button class="btn-giveaway" onclick="bukaForm(2)">Ikuti Giveaway</button>
+    </div>
+
+    <!-- Akun 3 -->
+    <div class="giveaway-card" id="akun3">
+      <img src="https://i.ibb.co/DWZmrmX/mlbb3.jpg" alt="Akun MLBB 3">
+      <h3>Akun MLBB Sultan #3</h3>
+      <p>Legend | Skin Starlight | 55 Hero</p>
+      <button class="btn-giveaway" onclick="bukaForm(3)">Ikuti Giveaway</button>
+    </div>
+
+    <!-- Formulir (disisipkan otomatis lewat JS) -->
+  </div>
+</section>
+
+<script>
+  function bukaForm(id) {
+    // Sembunyikan akun lain
+    for (let i = 1; i <= 3; i++) {
+      if (i !== id) {
+        document.getElementById(`akun${i}`).style.display = "none";
+      }
+    }
+
+    const formHTML = `
+      <div class="giveaway-form">
+        <h3>Formulir Pendaftaran Giveaway Akun ${id}</h3>
+        <form onsubmit="event.preventDefault(); alert('✅ Terima kasih, kamu berhasil ikut giveaway ini!');">
+          <label>Nama/Nickname:</label>
+          <input type="text" required>
+
+          <label>Nomor WhatsApp (opsional):</label>
+          <input type="text">
+
+          <label>ID MLBB (opsional):</label>
+          <input type="text">
+
+          <label>Kenapa kamu ingin menang?</label>
+          <textarea></textarea>
+
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+    `;
+
+    document.getElementById(`akun${id}`).innerHTML = formHTML;
+  }
+</script>
+
+
+
+
+
+       
+  
+    <div class="stats-box" data-aos="fade-up">
+  <h3>📊 Statistik Toko Kami</h3>
+  <ul>
+    <li>🔥 Total Order Hari Ini: <span id="orderToday" data-target="637">637</span></li>
+    <li>🔥 Total Order Minggu Ini: <span id="activeCustomers" data-target="1846">1846</span></li>
+    <li>🚀 Pelanggan Aktif Bulan Ini: <span id="ordertoday" data-target="5373">5372</span></li>
+  </ul>
+</div>
+
+  <link rel="stylesheet" href="sannorder.css">
+<div class="stats-container">
+  <!-- Baris Pertama -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+      <p class="stat-title">Jumlah Orderan (ALL)</p>
+      <p class="stat-value">25.736</p>
+    </div>
+  </div>  
+<!-- Ulasan dan Rating -->
+<div class="rating-card">
+  <p class="rating-title">Ulasan dan rating</p>
+  <div class="rating-content">
+    <div class="rating-number">4.99</div>
+    <div class="rating-stars-block">
+      <div class="rating-stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+      <div class="rating-subtext">Berdasarkan total 24.475rb rating</div>
+    </div>
+  </div>
+</div>
+  </div>
+  <!-- Butuh Bantuan --> 
+  <div class="rating-support-card">
+    <div class="support-section">
+      <div class="support-icon">🎧</div>
+      <div class="support-text">Butuh Bantuan? <a href="https://wa.me/6285280470915" target="_blank">Hubungi admin disini</a></div>
+    </div>
+  </div> 
+  <!-- Total Pemasukan -->  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+      <p class="stat-title">Total Pemasukan</p>
+      <p class="stat-value">Rp 14.498.393</p>
+    </div>
+  </div>
+</div>
+    
+<section class="sponsor-showcase">
+  <h2 class="sponsor-title">🚀 Mitra Strategis Kami</h2>
+  <div class="sponsor-grid">
+
+    <!-- SANNTECH -->
+    <div class="sponsor-card flicker-1">
+      <img src="https://i.ibb.co/8g9q4hF4/IMG-20250725-WA0010.jpg" alt="malky.joki_">
+      <span class="badge main">PARTNER</span>
+    </div>
+
+    <!-- Analog Store -->
+    <div class="sponsor-card flicker-2">
+      <img src="https://i.ibb.co/hFqC4MjQ/7af86aa6f5be6b47011c206ba09a4072.jpg" alt="Analog Store">
+      <span class="badge gold">PARTNER</span>
+    </div>
+
+    <!-- Itsuga Market -->
+    <div class="sponsor-card flicker-3">
+      <img src="https://i.ibb.co/xt8rxn4r/aa1e2f7d-23b3-4b61-b66f-ac6a6a72cb29.webp" alt="Itsuga Market">
+      <span class="badge partner">PARTNER</span>
+    </div>
+
+    <!-- NextTopUp -->
+    <div class="sponsor-card flicker-4">
+      <img src="https://i.ibb.co/ynTjYBSB/wallet.jpg" alt="NextTopUp">
+      <span class="badge gold">PARTNER</span>
+    </div>
+
+    <!-- Malky Joki -->
+    <div class="sponsor-card flicker-5">
+      <img src="https://i.ibb.co/SF8D4Sc/cfdbdd7f4cf4c7cf51652fe2d120d0f6.jpg" alt="SANNNTECH">
+      <span class="badge official">OWNER</span>
+    </div>
+
+    <!-- SANNNSTOREID ) -->
+    <div class="sponsor-card flicker-6">
+      <img src="https://i.ibb.co/0y3QKG2L/sannnstoreid-story-25-Jul-2025-06-08-06273452.jpg" alt="SANNNSTOREID">
+      <span class="badge official">OFFICIAL</span>
+    </div>
+  </div>
+</section>
+       
+  <!-- SCRIPT -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Dark mode toggle
+    document.getElementById('darkToggle').addEventListener('change', function () {
+      document.body.classList.toggle('dark-mode', this.checked);
+    });
+
+    // Typing effect
+    const text = "TOPUP | JOKI | JB AKUN ALL GAME";
+    let index = 0;
+    function typeEffect() {
+      if (index < text.length) {
+        document.getElementById("typingText").textContent += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 80);
+      }
+    }
+    window.onload = typeEffect;
+  </script>
+
+   <a href="https://wa.me/6282120370582" class="chat-float" title="Live Chat Admin">
+  <img src="https://i.ibb.co/Y7XFZbN6/user-headset-removebg-preview.png" alt="Chat Admin">
+</a>
+
+  <script>
+  const canvas = document.getElementById("starfield");
+  const ctx = canvas.getContext("2d");
+
+  let stars = [];
+  const numStars = 150;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createStars() {
+    stars = [];
+    for (let i = 0; i < numStars; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.5,
+        speed: Math.random() * 0.5 + 0.1,
+      });
+    }
+  }
+
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+    for (let star of stars) {
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.radius, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+
+  function moveStars() {
+    for (let star of stars) {
+      star.y += star.speed;
+      if (star.y > canvas.height) {
+        star.y = 0;
+        star.x = Math.random() * canvas.width;
+      }
+    }
+  }
+
+  function animate() {
+    drawStars();
+    moveStars();
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener("resize", () => {
+    resizeCanvas();
+    createStars();
+  });
+
+  resizeCanvas();
+  createStars();
+  animate();
+</script>
+
+  <script>
+  window.addEventListener("load", function () {
+    const loader = document.getElementById("preloader");
+    setTimeout(() => {
+      loader.style.opacity = "0";
+      loader.style.visibility = "hidden";
+    }, 2500); // Bisa di ubah durasinya
+  });
+</script>
+
+  <script>
+  const userLang = navigator.language || navigator.userLanguage;
+  const textID = "Selamat datang di SANNSTOREID!";
+  const textEN = "Welcome to SANNSTOREID!";
+  const text = userLang.startsWith("en") ? textEN : textID;
+
+  window.addEventListener("load", () => {
+    const header = document.querySelector("h1");
+    if (header) header.textContent = text;
+  });
+</script>
+
+  <script>
+  function animateCountUp(element, target, isDecimal = false) {
+    let start = 0;
+    const duration = 2000; // durasi animasi (ms)
+    const startTime = performance.now();
+
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const currentValue = isDecimal
+        ? (progress * target).toFixed(1)
+        : Math.floor(progress * target);
+      element.textContent = currentValue;
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener("load", () => {
+    document.querySelectorAll(".stats-box span").forEach((el) => {
+      const target = parseFloat(el.getAttribute("data-target"));
+      const isDecimal = el.dataset.decimal === "true";
+      animateCountUp(el, target, isDecimal);
+    });
+  });
+</script>
+
+  <script>
+  const canvas = document.getElementById("interactive-bg");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const dots = Array.from({ length: 80 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2 + 1,
+    dx: (Math.random() - 0.5) * 0.5,
+    dy: (Math.random() - 0.5) * 0.5
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let dot of dots) {
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0, 191, 255, 0.5)"; // biru langit transparan
+      ctx.fill();
+      dot.x += dot.dx;
+      dot.y += dot.dy;
+
+      // Bounce dari pinggir layar
+      if (dot.x < 0 || dot.x > canvas.width) dot.dx *= -1;
+      if (dot.y < 0 || dot.y > canvas.height) dot.dy *= -1;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+    
+   <script>
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    counter.innerText = '0';
+    const updateCounter = () => {
+      const target = +counter.getAttribute('data-target');
+      const current = +counter.innerText.replace(/\D/g, '');
+      const increment = target / 100;
+
+      if (current < target) {
+        counter.innerText = Math.ceil(current + increment).toLocaleString();
+        setTimeout(updateCounter, 20);
+      } else {
+        counter.innerText = target.toLocaleString();
+      }
+    };
+    updateCounter();
+  });
+</script>
+    
+    <script>
+  function formatRupiah(angka) {
+    return angka.toLocaleString("id-ID");
+  }
+  function animateCounters() {
+    const counters = document.querySelectorAll(".counter");
+    counters.forEach(counter => {
+      const target = +counter.getAttribute("data-target");
+      const isRupiah = counter.nextElementSibling?.classList.contains("currency");
+      let current = 0;
+      const speed = target / 100; // bisa kamu atur kecepatan
+      const updateCounter = () => {
+        current += speed;
+        if (current < target) {
+          counter.textContent = isRupiah
+            ? formatRupiah(Math.floor(current))
+            : Math.floor(current);
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.textContent = isRupiah
+            ? formatRupiah(target)
+            : target;
+        }
+      };
+      updateCounter();
+    });
+  }
+ window.addEventListener("load", animateCounters);
+</script>
+       
+  <script>
+document.getElementById("waForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("nama").value;
+    const nomorUser = document.getElementById("nomorUser").value;
+    const rankAwal = document.getElementById("rankAwal").value;
+    const rankTujuan = document.getElementById("rankTujuan").value;
+    const catatan = document.getElementById("catatan").value || "-";  const pesan = `Halo Admin, saya ingin order joki ML:\n\n` +
+      `📛 Nama: ${nama}\n` +
+      `📱 No. WhatsApp: ${nomorUser}\n` +
+      `🎯 Rank Awal: ${rankAwal}\n` +
+      `🏆 Rank Tujuan: ${rankTujuan}\n` +
+      `📝 Catatan: ${catatan}`;
+ const nomorAdmin = "6282120370582"; // ganti dengan nomor WhatsApp kamu
+    const url = `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`;
+window.open(url, "_blank");
+  });
+</script>
+  </body>
+  </html>
+
